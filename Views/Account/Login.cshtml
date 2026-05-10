@@ -1,0 +1,57 @@
+@model MyMvcApp.Models.LoginViewModel
+
+@{
+    Layout = "~/Views/Shared/_AuthLayout.cshtml";
+    ViewData["Title"] = "Login";
+}
+
+<div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-5">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h3 class="card-title text-center mb-4">Sign in to your account</h3>
+
+                <form asp-action="Login" method="post" novalidate>
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="All" class="alert alert-danger @(ViewData.ModelState.IsValid ? "d-none" : "")" role="alert" id="validationSummary"></div>
+
+                    <div class="mb-3 form-floating">
+                        <input asp-for="UserNameOrEmail" class="form-control" placeholder="Username or email" />
+                        <label asp-for="UserNameOrEmail">Username or email</label>
+                        <span asp-validation-for="UserNameOrEmail" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3 form-floating">
+                        <input asp-for="Password" class="form-control" placeholder="Password" />
+                        <label asp-for="Password">Password</label>
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg">Sign in</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Show validation summary if there are model errors
+        (function () {
+            var summary = document.getElementById('validationSummary');
+            if (!summary) return;
+            var hasErrors = document.querySelectorAll('.text-danger:not(:empty)').length > 0;
+            if (hasErrors) {
+                summary.classList.remove('d-none');
+                // collect model errors rendered by asp-validation-summary
+                var items = document.querySelectorAll('.text-danger');
+                var msgs = [];
+                items.forEach(function (i) { if (i.innerText.trim()) msgs.push(i.innerText.trim()); });
+                if (msgs.length) summary.innerText = msgs.join('\n');
+            }
+        })();
+    </script>
+}

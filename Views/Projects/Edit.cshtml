@@ -1,0 +1,24 @@
+@model MyMvcApp.Models.Project
+
+@{
+    ViewData["Title"] = "Edit Project";
+}
+
+<h2>Edit Project</h2>
+<form method="post">
+    <input type="hidden" asp-for="Id" />
+    <div class="mb-3">
+        <label class="form-label">Name</label>
+        <input class="form-control" asp-for="Name" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Start</label>
+        <input class="form-control" type="date" asp-for="StartDate" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">End</label>
+        <input class="form-control" type="date" asp-for="EndDate" />
+    </div>
+    <button class="btn btn-primary" type="submit">Save</button>
+</form>

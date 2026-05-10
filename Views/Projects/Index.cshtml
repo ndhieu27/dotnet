@@ -1,0 +1,46 @@
+@model IEnumerable<MyMvcApp.Models.Project>
+
+@{
+    ViewData["Title"] = "Projects";
+}
+
+<h2>Projects</h2>
+<p>
+    <a class="btn btn-primary" href="/Projects/Create">Create New</a>
+</p>
+
+<div class="modal-backdrop" id="projectModal" style="display:none;align-items:center;justify-content:center;">
+  <div style="background:#fff;padding:18px;border-radius:6px;width:520px;">
+    <h4>Create Project</h4>
+    <label>Name</label>
+    <input id="projName" class="form-control" />
+    <label>Description</label>
+    <textarea id="projDesc" class="form-control"></textarea>
+    <label>Start</label>
+    <input id="projStart" type="date" class="form-control" />
+    <label>End</label>
+    <input id="projEnd" type="date" class="form-control" />
+    <input id="projStatus" type="hidden" value="0" />
+    <div style="margin-top:8px;display:flex;gap:8px;justify-content:flex-end">
+      <button id="projSave" class="btn btn-primary">Save</button>
+      <button id="projCancel" class="btn btn-secondary">Cancel</button>
+    </div>
+  </div>
+</div>
+<table class="table">
+    <thead><tr><th>Name</th><th>Description</th><th>Start</th><th>End</th><th></th></tr></thead>
+    <tbody>
+    @foreach(var p in Model){
+        <tr>
+            <td>@p.Name</td>
+            <td>@(p.StartDate?.ToString("yyyy-MM-dd"))</td>
+            <td>@(p.EndDate?.ToString("yyyy-MM-dd"))</td>
+            <td>
+                <a class="btn btn-sm btn-secondary" href="/Projects/Edit/@p.Id">Edit</a>
+                <a class="btn btn-sm btn-danger" href="/Projects/Delete/@p.Id">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+<script src="/js/projects-admin.js"></script>

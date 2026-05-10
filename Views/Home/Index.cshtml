@@ -1,0 +1,124 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    
+</div>
+
+@{
+    ViewData["Title"] = "Project tasks";
+}
+
+<link rel="stylesheet" href="/css/project.css" />
+
+<div class="board-wrap">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+    <div style="display:flex;align-items:center;gap:12px">
+      <h2 style="margin:0">Tasks</h2>
+      <div id="selectedProjectName" style="color:#555;font-size:0.95rem"></div>
+    </div>
+    <div class="project-controls">
+      <select id="projectSelect" class="form-select project-select" style="min-width:220px">
+        <option value="">-- Select project --</option>
+      </select>
+      <a class="btn-new" id="btnNewProject" href="/Projects/Create">
+        New Project
+      </a>
+    </div>
+  </div>
+
+  <div class="board" id="board">
+    <!-- Lists: NEW, PROCESSING, COMPLETE, DONE -->
+    <div class="list" data-status="new">
+      <div class="list-header">
+        <div style="display:flex;align-items:center;gap:8px">
+          <div class="list-title">NEW</div>
+          <button class="list-add-btn" aria-label="Add card">＋</button>
+        </div>
+      </div>
+      <ul class="card-list" data-status="new">
+        <li class="card" data-id="t1"><div class="title">Design homepage</div><div class="meta">Due: 2026-05-15</div></li>
+        <li class="card" data-id="t2"><div class="title">Write specs</div><div class="meta">Priority: High</div></li>
+      </ul>
+      <div class="add-card">
+        <input type="text" placeholder="Add a card..." class="new-card-input"/>
+        <button class="btn add-btn">Add</button>
+      </div>
+    </div>
+
+    <div class="list" data-status="processing">
+    <div class="list-header">
+      <div style="display:flex;align-items:center;gap:8px">
+        <div class="list-title">PROCESSING</div>
+        <button class="list-add-btn" aria-label="Add card">＋</button>
+      </div>
+    </div>
+      <ul class="card-list" data-status="processing">
+        <li class="card" data-id="t3"><div class="title">Implement auth</div><div class="meta">Assigned to: Alice</div></li>
+      </ul>
+      <div class="add-card">
+        <input type="text" placeholder="Add a card..." class="new-card-input" />
+        <button class="btn add-btn">Add</button>
+      </div>
+    </div>
+
+    <div class="list" data-status="complete">
+      <div class="list-header">
+        <div style="display:flex;align-items:center;gap:8px">
+          <div class="list-title">COMPLETE</div>
+          <button class="list-add-btn" aria-label="Add card">＋</button>
+        </div>
+      </div>
+      <ul class="card-list" data-status="complete">
+        <li class="card" data-id="t4"><div class="title">Setup DB</div><div class="meta">Done</div></li>
+      </ul>
+      <div class="add-card">
+        <input type="text" placeholder="Add a card..." class="new-card-input" />
+        <button class="btn add-btn">Add</button>
+      </div>
+    </div>
+
+    <div class="list" data-status="done">
+      <div class="list-header">
+        <div style="display:flex;align-items:center;gap:8px">
+          <div class="list-title">DONE</div>
+          <button class="list-add-btn" aria-label="Add card">＋</button>
+        </div>
+      </div>
+      <ul class="card-list" data-status="done">
+        <li class="card" data-id="t5"><div class="title">Project kickoff</div><div class="meta">Completed</div></li>
+      </ul>
+      <div class="add-card">
+        <input type="text" placeholder="Add a card..." class="new-card-input" />
+        <button class="btn add-btn">Add</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal for editing card -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" role="dialog" aria-modal="true">
+    <h4>Edit Card</h4>
+    <label>Title</label>
+    <input id="cardTitle" />
+    <label>Description</label>
+    <textarea id="cardDesc" rows="4"></textarea>
+    <label>Due date</label>
+    <input id="cardDue" type="date" />
+    <label>Priority</label>
+    <select id="cardPriority">
+      <option value="0">Low</option>
+      <option value="1">Medium</option>
+      <option value="2">High</option>
+    </select>
+    <div class="modal-actions">
+      <button class="btn" id="saveCard">Save</button>
+      <button class="btn" id="closeModal">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+<script src="/js/project.js"></script>
